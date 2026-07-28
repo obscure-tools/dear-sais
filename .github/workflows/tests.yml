@@ -2,36 +2,45 @@ name: tests
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
   pull_request:
-    branches: [ "main" ]
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  unit-tests:
-    runs-on: macos-15
-
+  unit:
+    name: unit (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.container }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            runner: macos-15
+            coverage: true
+          - name: Linux
+            runner: ubuntu-latest
+            container: swift:6.1
     steps:
       - uses: actions/checkout@v4
       - name: unit tests
-        run: swift test --parallel --filter Unit --enable-code-coverage
-      - name: coverage
-        uses: sersoft-gmbh/swift-coverage-action@v4.0
-      - name: codecov
-        uses: codecov/codecov-action@v5
+        run: swift test --parallel --filter Unit ${{ matrix.coverage && '--enable-code-coverage' || '' }}
+      - uses: sersoft-gmbh/swift-coverage-action@v4
+        if: ${{ matrix.coverage }}
+      - uses: codecov/codecov-action@v5
+        if: ${{ matrix.coverage }}
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          
 
-  performance-tests:
+  performance:
+    name: performance
     runs-on: macos-15
-
     steps:
       - uses: actions/checkout@v4
-      - name: perf tests
-        run: swift test --filter Performance --enable-code-coverage -Xswiftc -O
-      - name: coverage
-        uses: sersoft-gmbh/swift-coverage-action@v4.0
-      - name: codecov
-        uses: codecov/codecov-action@v5
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+      # -O matters: these numbers are meaningless in a debug build.
+      - name: performance tests
+        run: swift test --filter Performance -Xswiftc -O

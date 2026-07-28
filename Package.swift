@@ -7,7 +7,10 @@ let package = Package(
     name: "DearSAIS",
     platforms: [
         .macOS(.v10_15),
-        .iOS(.v15)
+        .iOS(.v15),
+        .tvOS(.v15),
+        .watchOS(.v8),
+        .visionOS(.v1)
     ],
     products: [
         .library(name: "DearSAIS", targets: ["DearSAIS"]),
