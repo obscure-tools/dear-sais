@@ -3,7 +3,7 @@
 Notable changes, newest first. This project follows
 [semantic versioning](https://semver.org).
 
-## unreleased
+## 1.1.0 — 2026-07-28
 
 ### Changed
 
