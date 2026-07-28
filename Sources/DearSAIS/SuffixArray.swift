@@ -12,7 +12,7 @@ public enum SuffixArray {
     public static func from(string: String) -> [Int] {
         from(Array(string.utf8))
     }
-    
+
     /// Calculates a suffix array for the given binary data in O(n).
     /// - Parameter data: Binary data.
     /// - Returns: A suffix array of the `data`
@@ -145,7 +145,7 @@ private func labelLMSSubstrings(
                 while true {
                     var currentLMSEnd = false
                     var previousLMSEnd = false
-                    
+
                     if currentLms + k >= length || (currentLMSType == .L && slPartition[currentLms + k] == .S) {
                         currentLMSEnd = true
                     }
@@ -161,7 +161,7 @@ private func labelLMSSubstrings(
                         label += 1
                         break
                     }
-                    
+
                     currentLMSType = slPartition[currentLms + k]
                     previousLMSType = slPartition[previousLms + k]
                     k += 1
@@ -171,7 +171,7 @@ private func labelLMSSubstrings(
             lmsIndices[j] = currentLms
             lmsStr[j] = Int(label)
             j += 1
-            
+
             previousLms = currentLms
         }
     }
@@ -228,7 +228,7 @@ private func inducedSort(
     var bucketBounds = [Int](repeating: 0, count: buckets.count)
 
     partialSum(buckets, into: &bucketBounds)
-    
+
     for lmsIndex in lmsIndices.reversed() {
         let key = Int(input[lmsIndex])
         bucketBounds[key] -= 1

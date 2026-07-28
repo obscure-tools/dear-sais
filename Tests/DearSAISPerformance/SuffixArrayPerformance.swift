@@ -1,5 +1,5 @@
-import XCTest
 import DearSAIS
+import XCTest
 
 final class PerformanceTests: XCTestCase {
     func testBasicPerformance() {

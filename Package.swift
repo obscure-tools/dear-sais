@@ -10,10 +10,10 @@ let package = Package(
         .iOS(.v15),
         .tvOS(.v15),
         .watchOS(.v8),
-        .visionOS(.v1)
+        .visionOS(.v1),
     ],
     products: [
-        .library(name: "DearSAIS", targets: ["DearSAIS"]),
+        .library(name: "DearSAIS", targets: ["DearSAIS"])
     ],
     targets: [
         .target(name: "DearSAIS"),

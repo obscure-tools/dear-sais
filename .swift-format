@@ -5,8 +5,9 @@
   "respectsExistingLineBreaks": true,
   "lineBreakBeforeEachArgument": false,
   "prioritizeKeepingFunctionOutputTogether": true,
+  "spacesAroundRangeFormationOperators": true,
   "rules": {
-    "AlwaysUseLowerCamelCase": true,
+    "AlwaysUseLowerCamelCase": false,
     "OrderedImports": true,
     "UseShorthandTypeNames": true
   }
