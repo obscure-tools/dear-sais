@@ -31,7 +31,7 @@ jobs:
         run: swift test --parallel --filter Unit ${{ matrix.coverage && '--enable-code-coverage' || '' }}
       - uses: sersoft-gmbh/swift-coverage-action@v4
         if: ${{ matrix.coverage }}
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         if: ${{ matrix.coverage }}
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
