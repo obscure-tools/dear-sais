@@ -26,7 +26,7 @@ jobs:
             runner: ubuntu-latest
             container: swift:6.1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: unit tests
         run: swift test --parallel --filter Unit ${{ matrix.coverage && '--enable-code-coverage' || '' }}
       - uses: sersoft-gmbh/swift-coverage-action@v4
@@ -40,7 +40,7 @@ jobs:
     name: performance
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # -O matters: these numbers are meaningless in a debug build.
       - name: performance tests
         run: swift test --filter Performance -Xswiftc -O
