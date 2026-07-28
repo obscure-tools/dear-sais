@@ -19,9 +19,12 @@ diff that has already been written.
 ## running the tests
 
 ```sh
-swift test --filter Unit                       # correctness
-swift test --filter Performance -Xswiftc -O    # timings, with optimization
+just test    # correctness
+just perf    # timings, with optimization
 ```
+
+Without [just](https://github.com/casey/just), the underlying commands are in
+the [justfile](justfile).
 
 ## licensing
 
