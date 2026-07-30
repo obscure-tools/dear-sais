@@ -67,21 +67,17 @@ Ported to idiomatic Swift from
 ## why it exists
 
 Suffix arrays underpin binary diffing. This one was written for a bsdiff-style
-patcher that ships low-footprint over-the-air updates to the dictionaries in
+patcher that delivers over-the-air updates to the dictionaries in
 [an electronic dictionary app](https://apps.apple.com/en/app/id1598891664).
 
 ## performance
 
-Roughly a millisecond for 5 KiB of random bytes on an M1 Pro — enough to say
-the constant factor is small, not enough to quote to two decimal places. Measure
-on your own data and hardware:
+Roughly a millisecond for 5 KiB of random bytes on an M1 Pro. If this matters to you, 
+it's always best to measure on your own data and hardware:
 
 ```sh
-swift test --filter Performance -Xswiftc -O
+just perf
 ```
-
-The `-O` is not optional. Debug builds of this code are slower by an order of
-magnitude and tell you nothing.
 
 ## compatibility
 
